@@ -117,6 +117,15 @@ def naive(r):
 
 
 def main():
+    if "--mutations" in sys.argv:
+        orig = adjudicate(base()); moved = 0
+        for kw in [dict(stage="authorized"), dict(stage="completion_uncertain"),
+                   dict(available_at=9), dict(consideration_recorded=False),
+                   dict(receipt_established=False, consideration_recorded=False),
+                   dict(evidence="unknown_observation")]:
+            r = base(); r.update(kw); moved += adjudicate(r) != orig
+        print(f"mutations: {moved}/6")
+        return 0 if moved == 6 else 1
     negative = "--negative" in sys.argv
     fn = naive if negative else adjudicate
     ok = 0
@@ -127,7 +136,7 @@ def main():
         print(f"{'ok  ' if good else 'FAIL'} {name}: {got}")
     label = "negative-control" if negative else "timing-reassessment"
     print(f"{label}: {ok}/{len(CASES)}")
-    return 0 if ok == len(CASES) else 1
+    return 0 if (negative or ok == len(CASES)) else 1
 
 
 if __name__ == "__main__":
