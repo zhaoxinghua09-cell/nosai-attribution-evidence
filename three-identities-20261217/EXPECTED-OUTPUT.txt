@@ -1,0 +1,27 @@
+three_identities_check version 1.0.0
+v1.1 sha256 5fd60a6558e479b69165240f6b60fceb237c45100fe5e5673b5701873b7a5074 records 192
+v1.2-head sha256 0e3cebe0e63507ae1511e89bf0ff9c22223e0c1919c3a8b0e0743ae5ea67ec3f records 192 corrections 110
+PA-SRC-003 claim_changed True claim_version 2 applies_to_current_claim False evidence_change material_change claim_identity 2c6fc23c2851dea1 evidence_identity 178e8e3f2fd68963 assessment_identity 68f66170a1a8dc5c
+EXT-APS-06 claim_changed False claim_version 1 applies_to_current_claim True evidence_change corroboration_added claim_identity cd8900ba09ea58e9 evidence_identity a66d940d8a7e9bb7 assessment_identity cc7d2f69b64ada8b
+unchanged_claim_material_evidence_change 141 ['EXT-0001', 'EXT-0002', 'EXT-0004', 'EXT-0007', 'EXT-0009', 'EXT-0010', 'GAP-01', 'GAP-02']
+corroboration_added_records 1
+assessed_records 2
+hash_only_join ambiguous_groups 3 records_sharing_a_claim_hash 34
+join_strategy_wrong_applicability claim_id_only 1 version_blind_flag_trust 0 triple 0
+actual_gaps 0
+negative evidence_set_swapped_claim_kept: detected evidence_change=material_change claim_still_applies=True
+negative evidence_entry_removed: detected evidence_change=material_change claim_still_applies=True
+negative evidence_hash_altered_same_id: detected evidence_change=material_change claim_still_applies=True
+negative assessment_rebound_to_new_claim: detected ['applies_flag_disagrees_with_hashes:PA-SRC-003', 'assessment_ledger_hash_mismatch:PA-SRC-003', 'assessment_not_bound_to_reviewed_claim:PA-SRC-003']
+negative stale_finding_marked_current: detected ['applies_flag_disagrees_with_hashes:PA-SRC-003']
+negative claim_id_swap: detected ['claim_id_record_mismatch:EXT-APS-06', 'claim_id_record_mismatch:PA-SRC-003']
+negative claim_text_edited_hash_kept: detected ['claim_hash_mismatch:PA-SRC-003']
+negative claim_version_reset_to_1: detected ['changed_claim_not_versioned:PA-SRC-003']
+negative producer_reason_under_reviewer: detected ['producer_reasons_under_reviewer:PA-SRC-003']
+negative evaluator_changed: detected ['evaluator_mismatch:EXT-APS-06']
+negative supported_scope_widened_to_lineage: detected ['supported_scope_widened:EXT-APS-06']
+negative verdict_flipped_against_ledger: detected ['verdict_mismatch_ledger:EXT-APS-06']
+positive corroboration_added_conclusion_unchanged: classified evidence_change=corroboration_added verdict=supported
+always_allow_baseline_detected 0/12
+negative_controls_detected 12/12
+positive_controls_classified 1/1
