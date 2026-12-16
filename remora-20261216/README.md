@@ -10,8 +10,8 @@ Inputs (pinned, not executed):
 - v1.2 draft: PR #1368 head c6c4d5bff802ff1537f6f200375cae300515c32c
   same path, sha256 7f3b990e8126a4f9721580ecad1beab99858b8ddb3ca629d4d7da916e6268c4a
 
-Rerun (download the two pinned JSON files as v11.json / v12.json):
-    python3 remora_consumer_check.py v11.json v12.json
+Rerun (checker fetches the two pinned JSON inputs):
+    python3 remora_consumer_check.py
 Expected last line: negative_controls_detected 14/14
 
 Record: 2026-12-16, Linux x86_64, Python 3.12.3, same-operator,

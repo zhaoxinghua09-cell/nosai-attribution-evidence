@@ -3,11 +3,18 @@
 Reads only the two pinned inventory JSON files given as arguments.
 Does not execute REMORA code. Mutations are in-memory negative controls.
 """
-import copy, hashlib, json, re, sys
+import copy, hashlib, json, re, sys, urllib.request
 from collections import Counter
 
+PINNED={
+ 'v11':'https://raw.githubusercontent.com/darklordVirtual/REMORA-research/6c9ec7266289988849aec109b87c7b520e7ee654/provenance/REMORA-ATTRIBUTION-INVENTORY-v1.json',
+ 'v12':'https://raw.githubusercontent.com/darklordVirtual/REMORA-research/c6c4d5bff802ff1537f6f200375cae300515c32c/provenance/REMORA-ATTRIBUTION-INVENTORY-v1.json'}
 def load(p):
-    raw=open(p,'rb').read(); return json.loads(raw), hashlib.sha256(raw).hexdigest()
+    raw=open(p,'rb').read() if p else None
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
+def load_url(u):
+    raw=urllib.request.urlopen(u,timeout=60).read()
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
 def by_id(inv): return {r['id']:r for r in inv['records']}
 
 def gaps(v11,v12,h11):
@@ -59,7 +66,9 @@ def gaps(v11,v12,h11):
     return sorted(set(g))
 
 def main():
-    v11,h11=load(sys.argv[1]); v12,h12=load(sys.argv[2]); r11,r12=by_id(v11),by_id(v12)
+    v11,h11=load(sys.argv[1]) if len(sys.argv)>2 else load_url(PINNED['v11'])
+    v12,h12=load(sys.argv[2]) if len(sys.argv)>2 else load_url(PINNED['v12'])
+    r11,r12=by_id(v11),by_id(v12)
     print(f"v1.1 sha256 {h11} records {len(v11['records'])} null_revisions {sum(1 for r in v11['records'] if not r['source'].get('revision'))}")
     print(f"v1.2 sha256 {h12} records {len(v12['records'])} null_revisions {sum(1 for r in v12['records'] if not r['source'].get('revision'))}")
     print('revision_status',dict(sorted(Counter(r['source'].get('revision_status') for r in v12['records']).items())))
