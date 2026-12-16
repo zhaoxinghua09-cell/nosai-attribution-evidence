@@ -1,0 +1,23 @@
+v1.1 sha256 5fd60a6558e479b69165240f6b60fceb237c45100fe5e5673b5701873b7a5074 records 192 null_revisions 165
+v1.2 sha256 7f3b990e8126a4f9721580ecad1beab99858b8ddb3ca629d4d7da916e6268c4a records 192 null_revisions 27
+revision_status {'bibliographic_citation': 9, 'dated_retrieval': 1, 'immutable_identifier': 42, 'mutable_discussion': 4, 'not_applicable': 6, 'not_recorded_at_use': 11, 'pinned_commit': 59, 'pinned_version': 60}
+evidence_time {'established_later': 64, 'inventory_scope_pin': 12, 'no_revision': 27, 'recorded_by_remora': 89}
+corrections 110
+actual_gaps 2
+ GAP claim_id_not_bound_to_claim_text:PA-SRC-003
+ GAP producer_reasons_under_reviewer_name:PA-SRC-003:revision_established_later,source_revision_not_recorded
+negative claim_id_swap: detected ['claim_id_record_mismatch:EXT-APS-06', 'claim_id_record_mismatch:PA-SRC-003']
+negative bound_as_observed: detected ['bound_presented_as_observed:PA-SRC-003', 'later_lookup_presented_as_recorded:PA-SRC-003']
+negative later_as_recorded: detected ['later_lookup_presented_as_recorded:PA-SRC-009']
+negative supported_scope_widened: detected ['supported_scope_widened:EXT-APS-06']
+negative signature_inferred: detected ['signature_inferred:EXT-APS-06']
+negative correction_from_altered: detected ['correction_from_mismatch:PA-SRC-003:claim']
+negative xr_ledger_deleted: detected ['external_review_ledger_missing']
+negative stale_review_changed_claim: detected ['stale_review_applied_to_changed_claim:PA-SRC-003']
+negative producer_reason_under_reviewer: detected ['producer_reasons_under_reviewer_name:EXT-APS-06:producer_added']
+negative null_revision_no_status: detected ['null_revision_without_status:PA-SRC-006']
+negative short_revision: detected ['short_revision:PA-SRC-003']
+negative previous_hash_altered: detected ['previous_hash_mismatch']
+negative corrections_count_altered: detected ['corrections_count_mismatch']
+negative pa_reasons_dropped: detected ['pa_src_003_reasons_dropped']
+negative_controls_detected 14/14
