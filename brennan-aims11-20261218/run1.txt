@@ -1,0 +1,29 @@
+r1-complete: expected=ALLOW got=ALLOW -- all seven rows established from committed fields
+r1-scope-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row1: authenticated agent identifier not established
+r1-provenance-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row1: authenticated agent identifier not established
+r1-suspended: expected=STALE got=STALE -- K1: qualification suspended (reversible); refresh before relying
+r1-revoked: expected=REFUSE got=REFUSE -- K1: qualification revoked (permanent), later receipt cannot revive it
+r2-binding-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row2: receipt does not assert subject binding; binding absent in deployment config
+r2-no-delegation: expected=ALLOW got=ALLOW -- all seven rows established from committed fields
+r2-binding-mismatch: expected=REFUSE got=REFUSE -- caller scope bound to a different subject than claimed
+r2-binding-stale: expected=STALE got=STALE -- evidence older than freshness window; refresh first
+r3-version-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row3: resource/tool not fully identified
+r3-name-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row3: resource/tool not fully identified
+r4-denied-recorded: expected=REFUSE got=REFUSE -- policy point evaluated and denied; denial is a record, not a gap
+r4-not-evaluated: expected=NOT EVALUABLE got=NOT EVALUABLE -- row4: input could not be established: subject binding
+r4-reason-uncommitted: expected=NOT EVALUABLE got=NOT EVALUABLE -- decision_reason outside committed metadata cannot be trusted as committed
+r5-created-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row5: timestamp/correlation absent
+r5-chain-broken: expected=REFUSE got=REFUSE -- chain linkage broken: predecessor removed or reordered
+r5-receipt-stale: expected=STALE got=STALE -- evidence older than freshness window; refresh first
+r6-posture-changed-core-intact: expected=ALLOW got=ALLOW -- all seven rows established from committed fields
+r6-posture-required-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row6: posture required by policy but absent
+r6-posture-high-risk: expected=ESCALATE got=ESCALATE -- evidence complete, policy requires a human decision
+r7-remediation-chained: expected=ALLOW got=ALLOW -- all seven rows established from committed fields
+r7-remediation-absent: expected=NOT EVALUABLE got=NOT EVALUABLE -- row7: remediation expected but no remediation receipt in chain
+r7-revocation-reevaluates: expected=REFUSE got=REFUSE -- K2: revocation receipt in same chain re-evaluates this ALLOW downward
+x-tampered-core: expected=REFUSE got=REFUSE -- commitment mismatch: saved bytes changed
+x-domain-undetermined: expected=NOT EVALUABLE got=NOT EVALUABLE -- regulatory-domain gate undetermined: never passes by default
+x-condition-pending: expected=ALLOW_CONDITIONAL got=ALLOW_CONDITIONAL -- evidence complete, bound condition receipt still pending
+x-human-required: expected=ESCALATE got=ESCALATE -- evidence complete, policy requires a human decision
+x-refuse-beats-missing: expected=REFUSE got=REFUSE -- policy point evaluated and denied; denial is a record, not a gap
+RESULT 28/28
