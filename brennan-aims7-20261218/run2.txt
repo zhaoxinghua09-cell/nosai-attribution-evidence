@@ -1,0 +1,17 @@
+corpus: /home/hatch/workspace/slack-runs-20261217/aer1  files_parsed=73
+method: aims7_check.py census of corpus JSON + decoded canonical_bytes; platform=Linux x86_64; python=3.12.3; date=2026-12-18; operator=same-operator
+row 1 authenticated agent identifier: PARTIAL | tool.scope x85, provenance_class x227, execution_context(framework/model) in 4 files, caller key x15 (mostly inside canonical_bytes); no authenticated-identifier field as such
+row 2 delegated subject: NOT EVALUABLE | subject x0, delegat* x0 in corpus incl. decoded canonical_bytes; deployment-config binding is not in any vector (mapping itself says receipt does not assert it)
+row 3 resource / tool: PARTIAL | tool{name,version,scope} x281; execution_context.source only in 4 files (optional-member vectors)
+row 4 action requested + authorization decision: PARTIAL | receipt records + verification_status x74; decision x0, denied x0; no denial receipt vector, every-call issuance is a process claim
+row 5 timestamp / correlation: SUPPORTED | created_at x73, prev_digest x150, chain + workflow-merkle vectors present
+row 6 posture / risk: PARTIAL | execution_context carrier in 4 files; posture x0, risk x0; no posture semantics in vectors
+row 7 remediation / revocation: NOT EVALUABLE | remediat* x0, revok* x0; reversal x4 (state 'none' in optional-member vectors) is not a remediation receipt in the chain
+row 8 decision_reason (denied vs not_evaluated): NOT EVALUABLE | decision* x0, not_evaluated x0; committed-metadata decision_reason is absent from kit 1.6.2 vectors
+NC1 strip tool.scope from receipt-01: detected (scope missing)
+NC2 flip one canonical_bytes byte in receipt-01: detected (output_hash mismatch)
+NC3 chain-valid-3 as published: valid
+NC4 reorder chain entries 2<->3: detected (chain breaks)
+NC5 remove middle chain entry: detected (chain breaks)
+NC6 always-SUPPORTED control: wrong on rows [1, 2, 3, 4, 6, 7, 8] (7/8) - control rejected
+summary: {"NOT EVALUABLE": 3, "PARTIAL": 4, "SUPPORTED": 1}
