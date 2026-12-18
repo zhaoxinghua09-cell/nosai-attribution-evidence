@@ -15,7 +15,7 @@ in the corpus JSON plus the decoded canonical_bytes payloads:
 Negative controls mutate in-memory copies and must fail; an
 always-SUPPORTED control is shown wrong against the derived verdicts.
 """
-import base64, copy, hashlib, json, platform, sys
+import base64, copy, hashlib, json, platform, sys, tempfile, urllib.request
 from pathlib import Path
 
 def load_corpus(root):
@@ -152,12 +152,22 @@ def negative_controls(root, docs, rows):
                 f"wrong on rows {wrong} ({len(wrong)}/8) - control rejected"))
     return out
 
+def download_corpus():
+    base = "https://zambo.dev/aer1/corpus/v1.6.2/"
+    index = json.loads(urllib.request.urlopen(base + "index.json", timeout=30).read())
+    root = Path(tempfile.mkdtemp(prefix="aer1-"))
+    for f in index["files"]:
+        dest = root / f["path"]; dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(urllib.request.urlopen(base + f["path"], timeout=30).read())
+    return root
+
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "aer1"
+    args = [a for a in sys.argv[1:] if a != "--negative"]
+    root = Path(args[0]) if args else download_corpus()
     docs = load_corpus(root)
     hits = census(docs)
     rows = derive(hits)
-    print(f"corpus: {root}  files_parsed={len(docs)}")
+    print(f"corpus: AER-1 kit 1.6.2  files_parsed={len(docs)}")
     print(f"method: aims7_check.py census of corpus JSON + decoded canonical_bytes; "
           f"platform={platform.system()} {platform.machine()}; python={platform.python_version()}; "
           f"date=2026-12-18; operator=same-operator")
