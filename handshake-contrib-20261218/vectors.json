@@ -68,6 +68,50 @@
       }
     },
     {
+      "case": "proposed G1+G2, receipt present",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": true,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 2,
+        "required_binding_level": 2,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "Level 2 relied on as Level 2, no condition outstanding",
+      "expected": [
+        "ALLOW",
+        "irreversible_permitted",
+        true
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 2,
+        "required_binding_level": 2,
+        "reviewer_named": true
+      }
+    },
+    {
       "case": "proposed claimed as G3",
       "expected": [
         "REFUSE",
@@ -172,6 +216,28 @@
         "evidence_age": "expired",
         "evidence_complete": true,
         "fresh": true,
+        "human_decision": "pending",
+        "human_required": false,
+        "proven_binding_level": 3,
+        "required_binding_level": 3,
+        "reviewer_named": true
+      }
+    },
+    {
+      "case": "evidence not fresh",
+      "expected": [
+        "STALE",
+        "none",
+        false
+      ],
+      "fields": {
+        "authority": "covers",
+        "condition_named": true,
+        "condition_receipt": "present",
+        "condition_required": false,
+        "deadline_set": true,
+        "evidence_complete": true,
+        "fresh": false,
         "human_decision": "pending",
         "human_required": false,
         "proven_binding_level": 3,

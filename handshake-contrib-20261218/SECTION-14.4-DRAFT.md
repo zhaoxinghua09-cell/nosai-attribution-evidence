@@ -31,9 +31,10 @@ references that produced it:
   still to arrive). This verdict is not partial permission for an
   irreversible step: while the condition is outstanding, only
   reversible, logged preparation is in scope, and no effect token
-  (Section 14.4.2) is issued. When a receipt matching the named
-  condition arrives, the decision is re-evaluated and may become
-  ALLOW; a receipt that does not match is REFUSE.
+  (Section 14.4.2) is issued. When the matching receipt arrives and no
+  other gate is outstanding, the verdict becomes ALLOW; a receipt that
+  does not match is REFUSE. A Level 2 reliance does not remain
+  conditional once the required matching receipt is present.
 - **ESCALATE** — the evidence is complete, but policy requires a
   named human to decide, within a stated deadline. ESCALATE is not a
   statement that evidence is missing; if the reviewer or the deadline
@@ -109,6 +110,11 @@ reviewer hold or denial before the commit point stops the action
 with nothing to undo. This is what lets the reviewing person remain
 able to stop the action before it becomes irreversible: the stop is
 structural (no token), not a race against an already-running effect.
+
+Acknowledging a withdrawal request does not establish that release was
+prevented. The service should distinguish receipt of the request,
+enforcement on every active delivery path, and the observed outcome for
+each recipient.
 
 ### 14.4.3. Worked rows
 

@@ -7,6 +7,10 @@ Not the authors' ProVerif artifacts; no formal model is run here.
 Verdicts are derived from fields, never from case names or expected labels.
 Priority: REFUSE > NOT EVALUABLE > STALE > ESCALATE >
           ALLOW_CONDITIONAL > ALLOW.
+`fresh=False` is an operative input and yields STALE. The synthetic vectors
+encode only the verifier qualification state; the reference-value-provider
+and platform qualification states are described in the draft but are not
+separately encoded here.
 """
 import json, pathlib, sys
 
@@ -29,7 +33,8 @@ def decide(c):
                 and not (c.get("reviewer_named") and c.get("deadline_set")))):
         return ("NOT EVALUABLE", "none", False)
     # STALE: once usable, no longer current. Timeout never auto-allows.
-    if (c.get("evidence_age") == "expired"
+    if (c.get("fresh") is False
+            or c.get("evidence_age") == "expired"
             or c.get("revocation_cache") == "stale"
             or c.get("verifier_qualification") == "expired"
             or c.get("deadline_passed")):
@@ -44,8 +49,8 @@ def decide(c):
     # Never partial permission for an irreversible step.
     if c.get("condition_required") and c.get("condition_receipt") != "present":
         return ("ALLOW_CONDITIONAL", "reversible_prep_only", False)
-    if c.get("proven_binding_level", 3) == 2 and c.get("required_binding_level", 0) == 2:
-        return ("ALLOW_CONDITIONAL", "reversible_prep_only", False)
+    # A matching receipt clears a required condition: the binding level by
+    # itself does not keep the verdict conditional once the receipt is in.
     return ("ALLOW", "irreversible_permitted", True)
 
 BASE = dict(evidence_complete=True, authority="covers", fresh=True,
@@ -66,11 +71,14 @@ CASES = [
     case("mech1/2/4/6 level3 claim", ("REFUSE","none",False), binding_claim_exceeds_proven=True),
     case("mech3/5/7 G1 only, level2 reliance", ("NOT EVALUABLE","none",False), proven_binding_level=1, required_binding_level=2),
     case("proposed G1+G2, receipt pending", ("ALLOW_CONDITIONAL","reversible_prep_only",False), proven_binding_level=2, required_binding_level=2, condition_required=True, condition_receipt="missing"),
+    case("proposed G1+G2, receipt present", ("ALLOW","irreversible_permitted",True), proven_binding_level=2, required_binding_level=2, condition_required=True, condition_receipt="present"),
+    case("Level 2 relied on as Level 2, no condition outstanding", ("ALLOW","irreversible_permitted",True), proven_binding_level=2, required_binding_level=2),
     case("proposed claimed as G3", ("REFUSE","none",False), proven_binding_level=2, binding_claim_exceeds_proven=True),
     case("expat post-handshake G3 fresh, authority covers", ("ALLOW","irreversible_permitted",True)),
     case("valid evidence, authority withdrawn", ("REFUSE","none",False), authority="withdrawn"),
     case("valid evidence, authority unknown", ("NOT EVALUABLE","none",False), authority="unknown"),
     case("evidence expired", ("STALE","none",False), evidence_age="expired"),
+    case("evidence not fresh", ("STALE","none",False), fresh=False),
     case("revocation cache stale", ("STALE","none",False), revocation_cache="stale"),
     case("reference values missing", ("NOT EVALUABLE","none",False), reference_values="missing"),
     case("verifier unreachable", ("NOT EVALUABLE","none",False), verifier="unreachable"),
